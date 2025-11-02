@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Splash Screen</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #1e90ff, #87cefa); /* Blue to light blue */
+    overflow: hidden;
+  }
+
+  .center-circle {
+    width: 50px;
+    height: 50px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 2;
+  }
+
+  .square {
+    width: 40px;
+    height: 40px;
+    background-color: red;
+    border: 3px solid green; /* Green edges */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: -60px center; /* Distance from center for circular motion */
+  }
+
+  @keyframes rotateSquares {
+    from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+  }
+
+  .square {
+    animation: rotateSquares 5s linear infinite;
+  }
+
+  .square:nth-child(1) { animation-delay: 0s; }
+  .square:nth-child(2) { animation-delay: 1.25s; }
+  .square:nth-child(3) { animation-delay: 2.5s; }
+  .square:nth-child(4) { animation-delay: 3.75s; }
+</style>
+</head>
+<body>
+
+<div class="center-circle"></div>
+<div class="square"></div>
+<div class="square"></div>
+<div class="square"></div>
+<div class="square"></div>
+
+<script>
+  // Redirect to index.html after 5 seconds
+  setTimeout(function() {
+    window.location.href = "index.html";
+  }, 5000);
+</script>
+
+</body>
+</html>
